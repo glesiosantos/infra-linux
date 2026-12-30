@@ -1,8 +1,17 @@
+# Segredos, certificados, dumps e dados em runtime
 .env
 .env.*
 !.env.example
-*.pem
-*.key
-*.tar.gz
-data/
-backups/
+**/acme.json
+**/letsencrypt/**
+**/users.htpasswd
+**/*.pem
+**/*.key
+**/*.p12
+**/*.dump
+**/*.sql.gz
+**/*.bak
+**/data/
+**/logs/
+**/backups/
+.DS_Store

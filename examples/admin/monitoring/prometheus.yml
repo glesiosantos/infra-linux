@@ -1,0 +1,10 @@
+global:
+  scrape_interval: 30s
+scrape_configs:
+  - job_name: node-exporters
+    static_configs:
+      - targets:
+          - "IP_TAILSCALE_SERVIDOR_ADMIN:9100"
+          - "IP_TAILSCALE_SERVIDOR_QVENDAS:9100"
+          - "IP_TAILSCALE_SERVIDOR_QUALMED:9100"
+# Substituir pelos IPs VPN reais e confirmar ACL antes do uso.

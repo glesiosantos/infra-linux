@@ -1,0 +1,33 @@
+# Modelo didático: para produção, definir hostname/rota administrativa privada e bootstrap.
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4 # versão ilustrativa, validar tag, patch e upgrades
+    restart: unless-stopped
+    command: ["start"]
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${POSTGRES_PASSWORD:?Defina no .env privado}
+      KC_HTTP_ENABLED: "true"
+      KC_PROXY_HEADERS: xforwarded
+      KC_HOSTNAME: https://auth.qvendas.com.br
+      KC_HOSTNAME_STRICT: "true"
+      KC_HEALTH_ENABLED: "true"
+    networks:
+      - proxy
+      - auth_db
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.keycloak-oidc.rule=Host(`auth.qvendas.com.br`) && (Path(`/realms/qvendas`) || PathPrefix(`/realms/qvendas/`) || PathPrefix(`/resources/`) || PathPrefix(`/.well-known/`))"
+      - "traefik.http.routers.keycloak-oidc.entrypoints=websecure"
+      - "traefik.http.routers.keycloak-oidc.tls=true"
+      - "traefik.http.routers.keycloak-oidc.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.keycloak-oidc.service=keycloak"
+      - "traefik.http.services.keycloak.loadbalancer.server.port=8080"
+networks:
+  proxy:
+    external: true
+  auth_db:
+    external: true
