@@ -1,0 +1,7 @@
+http:
+  routers:
+    dashboard-private:
+      entryPoints:
+        - management
+      rule: "PathPrefix(`/api`) || PathPrefix(`/dashboard`)"
+      service: api@internal

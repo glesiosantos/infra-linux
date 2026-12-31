@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16 # exemplo de major, revisar patches e ciclo de vida
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina no .env privado}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - auth_db
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keycloak -d keycloak"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+volumes:
+  postgres_data:
+networks:
+  auth_db:
+    external: true
